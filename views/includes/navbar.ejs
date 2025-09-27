@@ -1,0 +1,117 @@
+<style>
+  .search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .search-btn:hover {
+    background-color: #fe424d;
+    color: #fff;
+  }
+
+  .search-btn i {
+    display: inline;
+    margin-left: 0.5rem;
+    margin-right: 0.2rem;
+  }
+
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 1rem;
+    width: 280px;
+    text-align: center;
+  }
+
+  .brand-text {
+    color: #fe424d !important;
+    font-weight: bold;
+    font-size: 1.3rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .brand-text i {
+    margin-right: 0.3rem;
+  }
+
+  /* Profile dropdown */
+  .profile-dropdown {
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    padding: 0.3rem 0.8rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .profile-dropdown i {
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div
+    class="container-fluid d-flex justify-content-between align-items-center"
+  >
+    <!-- Brand -->
+    <a class="navbar-brand brand-text" href="/listings">
+      <i class="fa-regular fa-compass"></i>InnGo
+    </a>
+
+    <!-- Search in center -->
+    <form
+      class="d-none d-md-flex"
+      role="search"
+      action="/listings/search"
+      method="GET"
+    >
+      <input
+        class="form-control search-inp"
+        type="search"
+        name="q"
+        placeholder="Search destination or stay"
+      />
+      <button class="btn search-btn" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </form>
+
+    <!-- Right side -->
+    <div class="d-flex align-items-center">
+      <a class="nav-link me-3" href="#">Become a Host</a>
+
+      <!-- Profile dropdown -->
+      <div class="dropdown">
+        <div
+          class="profile-dropdown"
+          id="profileDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+          <i class="fa-regular fa-user-circle"></i>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <% if(!currUser) { %>
+          <li><a class="dropdown-item" href="/signup">Sign up</a></li>
+          <li><a class="dropdown-item" href="/login">Log in</a></li>
+          <li><hr class="dropdown-divider" /></li>
+          <li>
+            <a class="dropdown-item" href="/listings/new">List your stay</a>
+          </li>
+          <% } else { %>
+          <li>
+            <a class="dropdown-item" href="/listings/new">List your stay</a>
+          </li>
+          <li><hr class="dropdown-divider" /></li>
+          <li><a class="dropdown-item" href="/logout">Log out</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
